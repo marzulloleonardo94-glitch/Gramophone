@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="app_name">Gramophone</string>
+    <string name="app_name">Player</string>
     <string name="home_menu_search">Sök</string>
     <string name="home_menu_settings">Inställningar</string>
     <string name="home_menu_shuffle">Blanda alla låtar</string>
@@ -105,7 +105,7 @@
     <string name="settings_player_ui_summary">Helskärmsspelaren och låttexterna</string>
     <string name="settings_appearance_summary">Appens utseende och tema</string>
     <string name="settings_about_app">Om</string>
-    <string name="settings_about_gramophone">Om Gramophone</string>
+    <string name="settings_about_gramophone">Om Player</string>
     <string name="settings_behavior_summary">Filter och inställningar vid start</string>
     <string name="settings_category_links">Länkar</string>
     <string name="settings_library">Bibliotek</string>
@@ -288,7 +288,7 @@
     <string name="device_type_line_digital">Digital linjeutgång</string>
     <string name="device_type_ble_speaker">Bluetooth LE-högtalare</string>
     <string name="device_type_ble_broadcast">Ljudutsändning via Bluetooth LE</string>
-    <string name="open_in_gramophone">Öppna i Gramophone</string>
+    <string name="open_in_gramophone">Öppna i Player</string>
     <string name="settings_trim_lyrics_summary">Mellanslag i början eller slutet av en textrad kan vara ett medvetet konstnärligt val. Aktivera den här inställningen om du vill ta bort dem automatiskt.</string>
     <string name="cannot_play_file">Det går inte att spela upp filen</string>
     <string name="settings_lyrics_no_animation">Stäng av animeringar</string>
@@ -296,10 +296,10 @@
     <string name="dialog_bitrate">Bithastighet</string>
     <string name="bitrate_format">%1$d kbit/s</string>
     <string name="bitrate_unknown">Okänd bithastighet</string>
-    <string name="package_type_explainer">Vem som helst kan skapa ett APK-paket för Gramophone eftersom källkoden är öppen. Pakettypen hjälper dig att se varifrån paketet kommer.\n\nDen vanligaste pakettypen är Release. Den finns på F-Droid, Google Play, GitHub och IzzyOnDroid.\nPaket av typen CI byggs automatiskt vid varje ny kodändring på GitHub och kan vara instabila.\nFör övriga pakettyper brukar namnet ge en ledtråd om paketets ursprung.</string>
+    <string name="package_type_explainer">Vem som helst kan skapa ett APK-paket för Player eftersom källkoden är öppen. Pakettypen hjälper dig att se varifrån paketet kommer.\n\nDen vanligaste pakettypen är Release. Den finns på F-Droid, Google Play, GitHub och IzzyOnDroid.\nPaket av typen CI byggs automatiskt vid varje ny kodändring på GitHub och kan vara instabila.\nFör övriga pakettyper brukar namnet ge en ledtråd om paketets ursprung.</string>
     <string name="settings_open_source_licenses">Licenser för öppen källkod</string>
     <string name="oh_no">Åh nej!</string>
-    <string name="gramophone_crashed_explainer2">Gramophone kraschade :(\n\nSkicka gärna en felrapport så att jag kan åtgärda fel som det här.\n\nVarje krasch är lika unik som musiken. Utan din hjälp blir felet troligen <b>inte</b> åtgärdat.</string>
+    <string name="gramophone_crashed_explainer2">Player kraschade :(\n\nSkicka gärna en felrapport så att jag kan åtgärda fel som det här.\n\nVarje krasch är lika unik som musiken. Utan din hjälp blir felet troligen <b>inte</b> åtgärdat.</string>
     <string name="send_email">Skicka e-post</string>
     <string name="send_email_manually">Ingen e-postapp hittades. Skicka loggen till nift4@posteo.net.</string>
     <string name="failed_to_parse_lyric">Det gick inte att tolka låttexten</string>
@@ -396,7 +396,7 @@
     <string name="spk_encoding_unknown">Okänt format %s</string>
     <string name="spk_encoding_unknown_d">Okänt format %d</string>
     <string name="crash_report">Kraschrapport</string>
-    <string name="what_were_you_doing">Vad gjorde du i Gramophone när appen kraschade? Beskriv gärna så noga du kan vad som hände. Då har jag större chans att hitta och åtgärda felet.\n\nSkriv helst felrapporten på engelska. Om du skriver på ett annat språk försöker jag läsa den med hjälp av maskinöversättning.</string>
+    <string name="what_were_you_doing">Vad gjorde du i Player när appen kraschade? Beskriv gärna så noga du kan vad som hände. Då har jag större chans att hitta och åtgärda felet.\n\nSkriv helst felrapporten på engelska. Om du skriver på ett annat språk försöker jag läsa den med hjälp av maskinöversättning.</string>
     <string name="email_clipboard">E-postadressen och texten har kopierats till urklipp</string>
     <string name="settings_export_logs">Exportera apploggar</string>
     <string name="settings_audio_quality_info">Information om ljudkvalitet</string>
@@ -415,7 +415,7 @@
     <string name="refreshing_wait">Uppdaterar, vänta en stund…</string>
     <string name="still_refreshing">Uppdaterar, steg %1$d av %2$d: %3$s</string>
     <string name="did_you_know">Visste du att…</string>
-    <string name="refresh_did_you_know">Gramophone hämtar en aktuell låtlista varje gång appen startar och upptäcker automatiskt ny musik medan den körs. När du väljer ”Uppdatera” ber Gramophone systemet att söka igenom alla filer på anslutna enheter för permanent lagring. Det kan ta en stund. Du behöver bara göra det om systemet eller en annan app inte fungerar som den ska.\n\nSaknar du låtar? Kontrollera minsta låtlängd och vilka mappar som undantas under Inställningar &gt; Beteende. Du hittar fler möjliga orsaker under Vanliga frågor.</string>
+    <string name="refresh_did_you_know">Player hämtar en aktuell låtlista varje gång appen startar och upptäcker automatiskt ny musik medan den körs. När du väljer ”Uppdatera” ber Player systemet att söka igenom alla filer på anslutna enheter för permanent lagring. Det kan ta en stund. Du behöver bara göra det om systemet eller en annan app inte fungerar som den ska.\n\nSaknar du låtar? Kontrollera minsta låtlängd och vilka mappar som undantas under Inställningar &gt; Beteende. Du hittar fler möjliga orsaker under Vanliga frågor.</string>
     <string name="rename_failed_playlist">Det gick inte att byta namn på spellistan: %s</string>
     <string name="playlist_name">Spellistans namn</string>
     <string name="create_failed_playlist">Det gick inte att skapa spellistan: %s</string>
@@ -426,7 +426,7 @@
     <string name="no_app_found">Ingen app kan utföra åtgärden</string>
     <string name="contributors_nift4">Projektansvarig och huvudutvecklare</string>
     <string name="contributors_123duo3">Designansvarig</string>
-    <string name="contributors_akanetan">Skapade Gramophone och har slutat som utvecklare</string>
+    <string name="contributors_akanetan">Skapade Player och har slutat som utvecklare</string>
     <string name="contributors_developer">Utvecklare</string>
     <string name="contributors_wstxda">Formgav en variant av appikonen</string>
     <string name="contributors_pxeemo">Hjälpte till med och testade det nya stödet för låttexter</string>
@@ -486,7 +486,7 @@
     <string name="favorite">Lägg till i favoriter</string>
     <string name="unfavorite">Ta bort från favoriter</string>
     <string name="favorite_failed_title">Det gick inte att ändra låtens favoritmarkering</string>
-    <string name="favorite_failed_text">Tryck här och ge Gramophone åtkomst till spellistan Favoriter så att ändringen kan sparas</string>
+    <string name="favorite_failed_text">Tryck här och ge Player åtkomst till spellistan Favoriter så att ändringen kan sparas</string>
     <string name="error_in_bg">Fel i bakgrunden</string>
     <string name="settings_whitelist">Tillåtna mappar</string>
     <string name="whitelist_and_blacklist">Om du inte väljer någon mapp under Tillåtna mappar tillåts alla mappar.\n\nBåda listorna gäller samtidigt. Undantagna mappar har företräde. Du kan till exempel tillåta en mapp och ändå undanta en av dess undermappar.</string>

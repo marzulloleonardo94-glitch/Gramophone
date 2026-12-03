@@ -45,6 +45,13 @@ android {
                 storePassword = resolveProperties("AKANE_RELEASE_STORE_PASSWORD")
                 keyAlias = resolveProperties("AKANE_RELEASE_KEY_ALIAS")
                 keyPassword = resolveProperties("AKANE_RELEASE_KEY_PASSWORD")
+            } else if (rootProject.file("keystore.properties").exists()) {
+                // PLAYER: assina o release com a nossa keystore (keystore.properties fica fora do git)
+                val ks = readProperties(rootProject.file("keystore.properties"))
+                storeFile = file(ks.getProperty("storeFile"))
+                storePassword = ks.getProperty("storePassword")
+                keyAlias = ks.getProperty("keyAlias")
+                keyPassword = ks.getProperty("keyPassword")
             }
         }
         create("release2") {
@@ -274,7 +281,7 @@ kotlin {
 }
 
 base {
-    archivesName = "Gramophone-${android.defaultConfig.versionName}${android.defaultConfig.versionNameSuffix ?: ""}"
+    archivesName = "Player-${android.defaultConfig.versionName}${android.defaultConfig.versionNameSuffix ?: ""}"
 }
 
 baselineProfile {

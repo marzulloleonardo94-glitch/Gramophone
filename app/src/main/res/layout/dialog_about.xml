@@ -23,7 +23,7 @@
             android:layout_height="52dp"
             android:importantForAccessibility="no"
             android:scaleType="fitCenter"
-            app:srcCompat="@drawable/ic_launcher_foreground"
+            app:srcCompat="@drawable/ic_launcher_monochrome"
             app:tint="?attr/colorOnSecondaryContainer" />
 
     </com.google.android.material.card.MaterialCardView>

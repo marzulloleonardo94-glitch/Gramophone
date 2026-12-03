@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila o app (debug) e instala em TODOS os aparelhos conectados (USB ou sem fio),
+# Compila o app (RELEASE assinado com a nossa keystore) e instala em TODOS os aparelhos conectados (USB ou sem fio),
 # usando o adb.exe do Windows.
 # Uso: ./instalar.sh        (compila e instala)
 #      ./instalar.sh -n     (só instala o APK já compilado, sem recompilar)
@@ -24,14 +24,18 @@ fi
 cd "$(dirname "$0")"
 
 if [ "${1:-}" != "-n" ]; then
-  echo ">> Compilando (assembleDebug)..."
-  ./gradlew assembleDebug --console=plain
+  if [ ! -f keystore.properties ]; then
+    echo "ERRO: falta keystore.properties (o release precisa da nossa keystore)." >&2
+    exit 1
+  fi
+  echo ">> Compilando (assembleRelease)..."
+  ./gradlew assembleRelease --console=plain
 fi
 
-# Pega o APK debug mais recente
-APK=$(ls -t app/build/outputs/apk/debug/*.apk 2>/dev/null | head -n 1 || true)
+# Pega o APK release mais recente
+APK=$(ls -t app/build/outputs/apk/release/*.apk 2>/dev/null | head -n 1 || true)
 if [ -z "$APK" ]; then
-  echo "ERRO: nenhum APK encontrado em app/build/outputs/apk/debug/" >&2
+  echo "ERRO: nenhum APK encontrado em app/build/outputs/apk/release/" >&2
   exit 1
 fi
 echo ">> APK: $APK"
@@ -51,6 +55,7 @@ for D in "${DEVICES[@]}"; do
     echo "   OK: $D"
   else
     echo "   FALHOU: $D" >&2
+    echo "   (se for INSTALL_FAILED_UPDATE_INCOMPATIBLE, a assinatura mudou: rode '$ADB -s $D uninstall com.leo.player' e tente de novo)" >&2
     FALHAS=$((FALHAS + 1))
   fi
 done
