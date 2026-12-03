@@ -43,6 +43,10 @@
     <uses-permission
         android:name="android.permission.ACCESS_NETWORK_STATE"
         tools:node="remove" />
+    <!-- PLAYER: app sem internet. Remove INTERNET mesmo se alguma dependência tentar adicionar -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
     <!-- Bluetooth device information -->
     <uses-permission android:name="android.permission.BLUETOOTH"
         android:maxSdkVersion="30" />

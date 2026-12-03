@@ -101,7 +101,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = appIdOverride ?: "org.akanework.gramophone"
+        applicationId = appIdOverride ?: "com.leo.player" // PLAYER: id próprio (instala ao lado do Gramophone original)
         minSdk = 23
         targetSdk = 37
         versionCode = 24
@@ -217,7 +217,7 @@ android {
         }
         debug {
             isPseudoLocalesEnabled = true
-            applicationIdSuffix = ".debug"
+            // PLAYER: sem sufixo ".debug", para o id ficar exatamente com.leo.player
         }
         forEach {
             it.vcsInfo {
