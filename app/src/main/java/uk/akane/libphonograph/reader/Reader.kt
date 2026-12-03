@@ -381,7 +381,8 @@ internal object Reader {
                 //   extension)
                 // - there is valid track metadata, and the title doesn't begin with that number
                 // we can assume this is referring to the track number.
-                if (trackNumber == null) {
+                // PLAYER: getInt() devolve 0 (e não null) quando a etiqueta está vazia; trata 0 como "sem número"
+                if (trackNumber == null || trackNumber == 0) {
                     val match = trackNumberRegex.matchEntire(pathFile.name)
                     if (match != null && match.groups.size > 1
                         && (hasNoMetadata || !title.startsWith(match.groups[1]!!.value))
