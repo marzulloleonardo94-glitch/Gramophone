@@ -81,7 +81,9 @@ import kotlin.math.min
 
 internal object Reader {
     private const val TAG = "Reader"
-    private val trackNumberRegex = Regex("^([0-9]+)\\..*$")
+    // PLAYER: também aceita "01 - Nome" (número, espaço, hífen, espaço), além de "01. Nome".
+    // Exige o " - " logo depois do número, para "50 Cent - ..." não virar faixa 50.
+    private val trackNumberRegex = Regex("^([0-9]+)(?:\\.| - ).*$")
     private val projection =
         arrayListOf(
             MediaStore.Audio.Media._ID,
