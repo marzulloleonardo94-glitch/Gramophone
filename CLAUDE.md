@@ -22,8 +22,8 @@ O visual está descrito em `DESIGN.md`: siga esse arquivo em toda mudança de in
 - Keystore e `package.properties` ficam FORA do git (conferir o `.gitignore`).
 
 ## Fluxo de trabalho
-- Trabalhar em blocos pequenos. Ao fim de cada bloco: compilar, instalar com `instalar.bat` e fazer commit com mensagem clara em português.
-- `instalar.bat` compila o debug e instala em todos os aparelhos conectados via adb (celular e tablet, depuração sem fio).
+- Trabalhar em blocos pequenos. Ao fim de cada bloco: compilar, instalar com `instalar.sh` e fazer commit com mensagem clara em português.
+- `instalar.sh` compila o debug e instala em todos os aparelhos conectados via adb (celular e tablet, depuração sem fio).
 - Manter o remoto `upstream` apontando para o repositório original. Ao atualizar: `git fetch upstream`, merge e resolver conflitos preservando as nossas mudanças.
 - Preferir mudar temas, estilos e layouts a reescrever lógica de reprodução (Media3/serviço), que já funciona.
 
