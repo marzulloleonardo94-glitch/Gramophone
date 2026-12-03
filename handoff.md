@@ -1,0 +1,11 @@
+# Handoff — Player (fork do Gramophone) — 03/12/2026
+- FEITO: fork em origin (main↔origin/main, upstream ok); id com.leo.player, nome Player, sem INTERNET/Bluetooth/WRITE/LeakCanary; ícone novo; release assinado; textos trocados; capas dos Mix; ordem por faixa. Celular SM-S166V (R5CY110APLD) instalado e validado.
+- TABLET (falta): cabo USB + Depuração USB ligada + autorizar o aviso no aparelho; `adb.exe devices -l` precisa mostrar "device". Se tiver debug antigo: `adb.exe -s SERIAL uninstall com.leo.player`. Depois `./instalar.sh -n` (APK pronto) ou `./instalar.sh` (compila).
+- ADB: usar o adb.exe do Windows (o do WSL não vê USB). Em loop, sempre `< /dev/null` (ele engole a lista). Caminho de arquivo para o adb.exe: `wslpath -w`. Lista vazia = celular bloqueado, cabo só de carga ou depuração desligada (ela desliga sozinha ao reconectar).
+- BUILD: release leva 6–12 min. Limites em ~/.gradle/gradle.properties (Xmx3g, workers 2) — sem eles o WSL trava. verifyLibraryClasses=false no gradle.properties do projeto (reprovava o release do hificore).
+- ASSINATURA: ~/keystores/player.jks + keystore.properties na raiz (fora do git); backup da .jks em "Player Musica-backup". Mesma chave nos dois aparelhos. Senha NUNCA é impressa: abrir o keystore.properties e copiar para o Bitwarden (pendente).
+- APÓS MERGE COM UPSTREAM: rodar scripts/aplicar_nome_player.py (textos). Scripts de apoio: gerar_icones_legado.py e gerar_capas_mix.py (capas JPG em "Player Musica-backup/capas-mix").
+- ORDEM DE FAIXAS: Reader.kt aceita "01 - Nome" e trata faixa 0 como ausente (getInt devolve 0, não null). Não desfazer em merges.
+- MÚSICAS: backup Backup_KINGSTON (pasta do usuário) → cartão SD /storage/6370-1B0E/Music. Antes de copiar, comparar nome+tamanho com o que já existe; conferir tamanhos depois. 9 faixas do Mix Flac ficaram com a versão que já estava no cartão.
+- ERROS A NÃO REPETIR: adb dentro de loop sem `< /dev/null`; instalar release por cima de debug (assinatura diferente) sem desinstalar; sed solto nos strings.xml (usar o script); mexer em permissão fora da lista do CLAUDE.md sem perguntar.
+- PENDÊNCIAS: tablet; senha no Bitwarden; Cynthia Luz sem as faixas 8 e 11; indexação do Android pode demorar (reiniciar o aparelho ajuda).
