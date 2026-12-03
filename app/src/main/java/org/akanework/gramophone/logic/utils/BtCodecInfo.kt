@@ -149,6 +149,16 @@ data class BtCodecInfo(
 
         @RequiresApi(Build.VERSION_CODES.O)
         fun getCodec(context: Context, callback: (BtCodecInfo?) -> Unit): Proxy? {
+            // PLAYER: o app não declara permissão de Bluetooth. Sem ela, nem tenta
+            // (getProfileProxy pode lançar SecurityException) e o codec fica sem informação.
+            val btPermission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                Manifest.permission.BLUETOOTH_CONNECT else Manifest.permission.BLUETOOTH
+            if (ContextCompat.checkSelfPermission(context, btPermission)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                callback(null)
+                return null
+            }
             val adapter =
                 ContextCompat.getSystemService(context, BluetoothManager::class.java)?.adapter
                     ?: return null

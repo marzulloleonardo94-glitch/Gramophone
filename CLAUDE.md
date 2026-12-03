@@ -15,7 +15,7 @@ O visual está descrito em `DESIGN.md`: siga esse arquivo em toda mudança de in
 ## Privacidade (obrigatório)
 - O app NÃO pode ter acesso à internet: remover `android.permission.INTERNET` (e `ACCESS_NETWORK_STATE`) do manifesto final, inclusive as que vêm de dependências (usar `tools:node="remove"`).
 - Sem analytics, crash reporting, anúncios ou qualquer SDK que envie dados. Se encontrar algum no `build.gradle`, remover.
-- Permissões permitidas: leitura de áudio (`READ_MEDIA_AUDIO` / `READ_EXTERNAL_STORAGE` em versões antigas), notificações, serviço em primeiro plano de mídia, `WAKE_LOCK`. Qualquer outra: perguntar antes.
+- Permissões permitidas: leitura de áudio (`READ_MEDIA_AUDIO` / `READ_EXTERNAL_STORAGE` em versões antigas), leitura de imagens para as capas da pasta (`READ_MEDIA_IMAGES` / `READ_MEDIA_VISUAL_USER_SELECTED`), notificações, serviço em primeiro plano de mídia, `WAKE_LOCK`. Qualquer outra: perguntar antes.
 
 ## Identidade do app
 - Mudar `applicationId` para `com.leo.player` (instala ao lado do Gramophone original) e o nome exibido para "Player".
